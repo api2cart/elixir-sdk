@@ -9,8 +9,13 @@ defmodule API2CartOpenAPI.Model.OrderInvoiceAdd do
   @derive Jason.Encoder
   defstruct [
     :order_id,
-    :shipment_id,
     :store_id,
+    :items,
+    :comment,
+    :send_notifications,
+    :is_online,
+    :order_status,
+    :shipment_id,
     :number,
     :document_type,
     :transaction_id,
@@ -23,9 +28,14 @@ defmodule API2CartOpenAPI.Model.OrderInvoiceAdd do
 
   @type t :: %__MODULE__{
     :order_id => String.t | nil,
-    :shipment_id => String.t | nil,
     :store_id => String.t | nil,
-    :number => String.t,
+    :items => [API2CartOpenAPI.Model.OrderInvoiceAddItemsInner.t] | nil,
+    :comment => String.t | nil,
+    :send_notifications => boolean() | nil,
+    :is_online => boolean() | nil,
+    :order_status => String.t | nil,
+    :shipment_id => String.t | nil,
+    :number => String.t | nil,
     :document_type => String.t | nil,
     :transaction_id => String.t | nil,
     :total_price => float() | nil,
@@ -35,8 +45,11 @@ defmodule API2CartOpenAPI.Model.OrderInvoiceAdd do
     :idempotency_key => String.t | nil
   }
 
+  alias API2CartOpenAPI.Deserializer
+
   def decode(value) do
     value
+     |> Deserializer.deserialize(:items, :list, API2CartOpenAPI.Model.OrderInvoiceAddItemsInner)
   end
 end
 

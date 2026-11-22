@@ -236,6 +236,7 @@ lib/api2_cart_open_api/model/order_calculate_tax.ex
 lib/api2_cart_open_api/model/order_info_200_response.ex
 lib/api2_cart_open_api/model/order_invoice.ex
 lib/api2_cart_open_api/model/order_invoice_add.ex
+lib/api2_cart_open_api/model/order_invoice_add_items_inner.ex
 lib/api2_cart_open_api/model/order_invoice_comment.ex
 lib/api2_cart_open_api/model/order_invoice_item.ex
 lib/api2_cart_open_api/model/order_invoice_totals.ex

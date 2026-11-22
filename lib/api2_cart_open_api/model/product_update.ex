@@ -107,6 +107,7 @@ defmodule API2CartOpenAPI.Model.ProductUpdate do
     :marketplace_item_properties,
     :manufacturer_ids,
     :responsible_person_ids,
+    :economic_operator_id,
     :idempotency_key
   ]
 
@@ -210,6 +211,7 @@ defmodule API2CartOpenAPI.Model.ProductUpdate do
     :marketplace_item_properties => String.t | nil,
     :manufacturer_ids => String.t | nil,
     :responsible_person_ids => String.t | nil,
+    :economic_operator_id => String.t | nil,
     :idempotency_key => String.t | nil
   }
 
