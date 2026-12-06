@@ -294,6 +294,7 @@ lib/api2_cart_open_api/model/product.ex
 lib/api2_cart_open_api/model/product_add.ex
 lib/api2_cart_open_api/model/product_add_200_response.ex
 lib/api2_cart_open_api/model/product_add_200_response_result.ex
+lib/api2_cart_open_api/model/product_add_advanced_prices_inner.ex
 lib/api2_cart_open_api/model/product_add_batch.ex
 lib/api2_cart_open_api/model/product_add_batch_payload_inner.ex
 lib/api2_cart_open_api/model/product_add_batch_payload_inner_advanced_prices_inner.ex

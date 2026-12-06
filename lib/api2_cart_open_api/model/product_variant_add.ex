@@ -30,6 +30,7 @@ defmodule API2CartOpenAPI.Model.ProductVariantAdd do
     :sprice_modified,
     :sprice_expire,
     :tier_prices,
+    :advanced_prices,
     :measure_unit,
     :unit_price,
     :prices_inc_tax,
@@ -38,6 +39,8 @@ defmodule API2CartOpenAPI.Model.ProductVariantAdd do
     :in_stock,
     :backorder_status,
     :manage_stock,
+    :min_order_quantity,
+    :max_order_quantity,
     :low_stock_threshold,
     :weight,
     :width,
@@ -93,6 +96,7 @@ defmodule API2CartOpenAPI.Model.ProductVariantAdd do
     :sprice_modified => String.t | nil,
     :sprice_expire => String.t | nil,
     :tier_prices => [API2CartOpenAPI.Model.ProductAddTierPricesInner.t] | nil,
+    :advanced_prices => [API2CartOpenAPI.Model.ProductAddAdvancedPricesInner.t] | nil,
     :measure_unit => String.t | nil,
     :unit_price => float() | nil,
     :prices_inc_tax => boolean() | nil,
@@ -101,6 +105,8 @@ defmodule API2CartOpenAPI.Model.ProductVariantAdd do
     :in_stock => boolean() | nil,
     :backorder_status => String.t | nil,
     :manage_stock => boolean() | nil,
+    :min_order_quantity => float() | nil,
+    :max_order_quantity => float() | nil,
     :low_stock_threshold => float() | nil,
     :weight => float() | nil,
     :width => float() | nil,
@@ -139,6 +145,7 @@ defmodule API2CartOpenAPI.Model.ProductVariantAdd do
     value
      |> Deserializer.deserialize(:attributes, :list, API2CartOpenAPI.Model.ProductVariantAddAttributesInner)
      |> Deserializer.deserialize(:tier_prices, :list, API2CartOpenAPI.Model.ProductAddTierPricesInner)
+     |> Deserializer.deserialize(:advanced_prices, :list, API2CartOpenAPI.Model.ProductAddAdvancedPricesInner)
   end
 end
 

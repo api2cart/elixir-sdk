@@ -45,6 +45,7 @@ defmodule API2CartOpenAPI.Model.ProductVariantUpdate do
     :fixed_cost_shipping_price,
     :sprice_create,
     :sprice_expire,
+    :advanced_prices,
     :measure_unit,
     :unit_price,
     :weight,
@@ -108,6 +109,7 @@ defmodule API2CartOpenAPI.Model.ProductVariantUpdate do
     :fixed_cost_shipping_price => float() | nil,
     :sprice_create => String.t | nil,
     :sprice_expire => String.t | nil,
+    :advanced_prices => [API2CartOpenAPI.Model.ProductAddAdvancedPricesInner.t] | nil,
     :measure_unit => String.t | nil,
     :unit_price => float() | nil,
     :weight => float() | nil,
@@ -138,6 +140,7 @@ defmodule API2CartOpenAPI.Model.ProductVariantUpdate do
   def decode(value) do
     value
      |> Deserializer.deserialize(:options, :list, API2CartOpenAPI.Model.ProductVariantUpdateOptionsInner)
+     |> Deserializer.deserialize(:advanced_prices, :list, API2CartOpenAPI.Model.ProductAddAdvancedPricesInner)
   end
 end
 

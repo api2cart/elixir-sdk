@@ -24,6 +24,7 @@ defmodule API2CartOpenAPI.Model.ProductUpdate do
     :fixed_cost_shipping_price,
     :retail_price,
     :tier_prices,
+    :advanced_prices,
     :reserve_price,
     :buyitnow_price,
     :taxable,
@@ -108,6 +109,10 @@ defmodule API2CartOpenAPI.Model.ProductUpdate do
     :manufacturer_ids,
     :responsible_person_ids,
     :economic_operator_id,
+    :gpsr_manufacturer_type,
+    :gpsr_responsible_person_type,
+    :gpsr_serial_number,
+    :gpsr_safety_warnings,
     :idempotency_key
   ]
 
@@ -128,6 +133,7 @@ defmodule API2CartOpenAPI.Model.ProductUpdate do
     :fixed_cost_shipping_price => float() | nil,
     :retail_price => float() | nil,
     :tier_prices => [API2CartOpenAPI.Model.ProductAddTierPricesInner.t] | nil,
+    :advanced_prices => [API2CartOpenAPI.Model.ProductAddAdvancedPricesInner.t] | nil,
     :reserve_price => float() | nil,
     :buyitnow_price => float() | nil,
     :taxable => boolean() | nil,
@@ -212,6 +218,10 @@ defmodule API2CartOpenAPI.Model.ProductUpdate do
     :manufacturer_ids => String.t | nil,
     :responsible_person_ids => String.t | nil,
     :economic_operator_id => String.t | nil,
+    :gpsr_manufacturer_type => String.t | nil,
+    :gpsr_responsible_person_type => String.t | nil,
+    :gpsr_serial_number => String.t | nil,
+    :gpsr_safety_warnings => String.t | nil,
     :idempotency_key => String.t | nil
   }
 
@@ -220,6 +230,7 @@ defmodule API2CartOpenAPI.Model.ProductUpdate do
   def decode(value) do
     value
      |> Deserializer.deserialize(:tier_prices, :list, API2CartOpenAPI.Model.ProductAddTierPricesInner)
+     |> Deserializer.deserialize(:advanced_prices, :list, API2CartOpenAPI.Model.ProductAddAdvancedPricesInner)
      |> Deserializer.deserialize(:package_details, :struct, API2CartOpenAPI.Model.ProductAddPackageDetails)
      |> Deserializer.deserialize(:manufacturer_info, :struct, API2CartOpenAPI.Model.ProductAddManufacturerInfo)
      |> Deserializer.deserialize(:specifics, :list, API2CartOpenAPI.Model.ProductAddSpecificsInner)

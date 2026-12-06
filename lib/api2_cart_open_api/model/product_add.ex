@@ -35,6 +35,7 @@ defmodule API2CartOpenAPI.Model.ProductAdd do
     :cost_price,
     :fixed_cost_shipping_price,
     :tier_prices,
+    :advanced_prices,
     :group_prices,
     :buyitnow_price,
     :reserve_price,
@@ -136,6 +137,10 @@ defmodule API2CartOpenAPI.Model.ProductAdd do
     :personalization_questions,
     :manufacturer_ids,
     :responsible_person_ids,
+    :gpsr_manufacturer_type,
+    :gpsr_responsible_person_type,
+    :gpsr_serial_number,
+    :gpsr_safety_warnings,
     :idempotency_key
   ]
 
@@ -167,6 +172,7 @@ defmodule API2CartOpenAPI.Model.ProductAdd do
     :cost_price => float() | nil,
     :fixed_cost_shipping_price => float() | nil,
     :tier_prices => [API2CartOpenAPI.Model.ProductAddTierPricesInner.t] | nil,
+    :advanced_prices => [API2CartOpenAPI.Model.ProductAddAdvancedPricesInner.t] | nil,
     :group_prices => [API2CartOpenAPI.Model.ProductAddGroupPricesInner.t] | nil,
     :buyitnow_price => float() | nil,
     :reserve_price => float() | nil,
@@ -268,6 +274,10 @@ defmodule API2CartOpenAPI.Model.ProductAdd do
     :personalization_questions => [API2CartOpenAPI.Model.ProductAddPersonalizationQuestionsInner.t] | nil,
     :manufacturer_ids => String.t | nil,
     :responsible_person_ids => String.t | nil,
+    :gpsr_manufacturer_type => String.t | nil,
+    :gpsr_responsible_person_type => String.t | nil,
+    :gpsr_serial_number => String.t | nil,
+    :gpsr_safety_warnings => String.t | nil,
     :idempotency_key => String.t | nil
   }
 
@@ -276,6 +286,7 @@ defmodule API2CartOpenAPI.Model.ProductAdd do
   def decode(value) do
     value
      |> Deserializer.deserialize(:tier_prices, :list, API2CartOpenAPI.Model.ProductAddTierPricesInner)
+     |> Deserializer.deserialize(:advanced_prices, :list, API2CartOpenAPI.Model.ProductAddAdvancedPricesInner)
      |> Deserializer.deserialize(:group_prices, :list, API2CartOpenAPI.Model.ProductAddGroupPricesInner)
      |> Deserializer.deserialize(:manufacturer_info, :struct, API2CartOpenAPI.Model.ProductAddManufacturerInfo)
      |> Deserializer.deserialize(:files, :list, API2CartOpenAPI.Model.ProductAddFilesInner)
