@@ -133,7 +133,6 @@ defmodule API2CartOpenAPI.Model.ProductAdd do
     :vendor_id,
     :shop_section_id,
     :return_policy_id,
-    :personalization_details,
     :personalization_questions,
     :manufacturer_ids,
     :responsible_person_ids,
@@ -270,7 +269,6 @@ defmodule API2CartOpenAPI.Model.ProductAdd do
     :vendor_id => String.t | nil,
     :shop_section_id => integer() | nil,
     :return_policy_id => integer() | nil,
-    :personalization_details => API2CartOpenAPI.Model.ProductAddPersonalizationDetails.t | nil,
     :personalization_questions => [API2CartOpenAPI.Model.ProductAddPersonalizationQuestionsInner.t] | nil,
     :manufacturer_ids => String.t | nil,
     :responsible_person_ids => String.t | nil,
@@ -299,7 +297,6 @@ defmodule API2CartOpenAPI.Model.ProductAdd do
      |> Deserializer.deserialize(:logistic_info, :list, API2CartOpenAPI.Model.ProductAddLogisticInfoInner)
      |> Deserializer.deserialize(:seller_profiles, :struct, API2CartOpenAPI.Model.ProductAddSellerProfiles)
      |> Deserializer.deserialize(:best_offer, :struct, API2CartOpenAPI.Model.ProductAddBestOffer)
-     |> Deserializer.deserialize(:personalization_details, :struct, API2CartOpenAPI.Model.ProductAddPersonalizationDetails)
      |> Deserializer.deserialize(:personalization_questions, :list, API2CartOpenAPI.Model.ProductAddPersonalizationQuestionsInner)
   end
 end
