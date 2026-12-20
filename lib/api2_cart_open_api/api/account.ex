@@ -162,6 +162,7 @@ defmodule API2CartOpenAPI.Api.Account do
     - `:shopline_shared_secret` (String.t): Shopline Shared Secret
     - `:shopify_access_token` (String.t): Access token authorizing the app to access resources on behalf of a user
     - `:shopify_client_id` (String.t): Shopify Client ID
+    - `:shopify_refresh_token` (String.t): Shopify refresh token of an expiring offline access token. API2Cart renews the token pair itself, so the pair must not be used or refreshed elsewhere once it is passed. When the app receives a new pair, pass it with account.config.update
     - `:shopify_api_key` (String.t): Shopify API Key
     - `:shopify_api_password` (String.t): Shopify API Password
     - `:shopify_shared_secret` (String.t): Shared secret
@@ -352,6 +353,7 @@ defmodule API2CartOpenAPI.Api.Account do
       :shopline_shared_secret => :query,
       :shopify_access_token => :query,
       :shopify_client_id => :query,
+      :shopify_refresh_token => :query,
       :shopify_api_key => :query,
       :shopify_api_password => :query,
       :shopify_shared_secret => :query,

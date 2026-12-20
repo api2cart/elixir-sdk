@@ -360,6 +360,45 @@ defmodule API2CartOpenAPI.Api.Order do
   end
 
   @doc """
+  order.invoice.delete
+  Delete an invoice of the order, the one order.invoice.list gives. Only what the store itself allows to delete is deleted: what the method deletes on a platform and when the store refuses it are given in the description of the method for that platform.
+
+  ### Parameters
+
+  - `connection` (API2CartOpenAPI.Connection): Connection to server
+  - `id` (String.t): Defines the invoice to delete, specified by the id order.invoice.list gives
+  - `order_id` (String.t): Defines the order of the invoice
+  - `opts` (keyword): Optional parameters
+    - `:store_id` (String.t): Defines the store of the invoice. When not specified, the invoice is deleted whatever store it belongs to
+
+  ### Returns
+
+  - `{:ok, API2CartOpenAPI.Model.AttributeValueDelete200Response.t}` on success
+  - `{:error, Tesla.Env.t}` on failure
+  """
+  @spec order_invoice_delete(Tesla.Env.client, String.t, String.t, keyword()) :: {:ok, API2CartOpenAPI.Model.AttributeValueDelete200Response.t} | {:error, Tesla.Env.t}
+  def order_invoice_delete(connection, id, order_id, opts \\ []) do
+    optional_params = %{
+      :store_id => :query
+    }
+
+    request =
+      %{}
+      |> method(:delete)
+      |> url("/order.invoice.delete.json")
+      |> add_param(:query, :id, id)
+      |> add_param(:query, :order_id, order_id)
+      |> add_optional_params(optional_params, opts)
+      |> Enum.into([])
+
+    connection
+    |> Connection.request(request)
+    |> evaluate_response([
+      {200, API2CartOpenAPI.Model.AttributeValueDelete200Response}
+    ])
+  end
+
+  @doc """
   order.invoice.list
   Get list of invoices the store issued for orders. Only the invoices of one store are returned, also when filtered by order_ids or ids: the store given in store_id, or the default store when store_id is not given.
 
