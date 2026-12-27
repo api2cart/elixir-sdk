@@ -154,6 +154,7 @@ defmodule API2CartOpenAPI.Api.Order do
     - `:financial_status_ids` ([String.t]): Retrieves orders count specified by financial status ids
     - `:fulfillment_channel` (String.t): Retrieves order with a fulfillment channel
     - `:fulfillment_status` (String.t): Create order with fulfillment status
+    - `:return_status` (String.t): Counts orders quantity specified by return status
     - `:shipping_method` (String.t): Retrieve entities according to shipping method
     - `:delivery_method` (String.t): Retrieves order with delivery method
     - `:tags` (String.t): Order tags
@@ -185,6 +186,7 @@ defmodule API2CartOpenAPI.Api.Order do
       :financial_status_ids => :query,
       :fulfillment_channel => :query,
       :fulfillment_status => :query,
+      :return_status => :query,
       :shipping_method => :query,
       :delivery_method => :query,
       :tags => :query,

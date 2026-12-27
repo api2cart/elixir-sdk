@@ -419,6 +419,7 @@ defmodule API2CartOpenAPI.Api.Product do
     - `:created_to` (String.t): Retrieve entities to their creation date
     - `:modified_from` (String.t): Retrieve entities from their modification date
     - `:modified_to` (String.t): Retrieve entities to their modification date
+    - `:group_ids` (String.t): Retrieves the prices of price lists in advanced_price only for the customer groups specified by their ids; 0 stands for the price lists assigned to no group. Filters only the items of advanced_price, not the child items themselves
     - `:return_global` (boolean()): Determines the type of products to be returned. If set to 'true', only global products will be returned; if set to 'false', only local products will be returned.
     - `:response_fields` (String.t): Set this parameter to choose which entity fields to retrieve. Use comma-separated field names in curly braces, nested to match the response structure, e.g. {result{product{id,name}}}. The wildcard * returns every field at a level: {*} gives the whole response, {result{product{*}}} all product fields.
     - `:params` (String.t): Important! Parameter deprecated, use response_fields instead. Set this parameter in order to choose which entity fields you want to retrieve
@@ -451,6 +452,7 @@ defmodule API2CartOpenAPI.Api.Product do
       :created_to => :query,
       :modified_from => :query,
       :modified_to => :query,
+      :group_ids => :query,
       :return_global => :query,
       :response_fields => :query,
       :params => :query,

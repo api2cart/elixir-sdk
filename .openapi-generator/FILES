@@ -91,6 +91,8 @@ lib/api2_cart_open_api/model/cart_meta_data.ex
 lib/api2_cart_open_api/model/cart_pickup_location.ex
 lib/api2_cart_open_api/model/cart_plugin_list_200_response.ex
 lib/api2_cart_open_api/model/cart_plugin_list_200_response_result.ex
+lib/api2_cart_open_api/model/cart_proxy_call.ex
+lib/api2_cart_open_api/model/cart_proxy_call_query_inner.ex
 lib/api2_cart_open_api/model/cart_script_add_200_response.ex
 lib/api2_cart_open_api/model/cart_script_add_200_response_result.ex
 lib/api2_cart_open_api/model/cart_shipping_method.ex
@@ -149,6 +151,7 @@ lib/api2_cart_open_api/model/customer_wish_list.ex
 lib/api2_cart_open_api/model/customer_wish_list_item.ex
 lib/api2_cart_open_api/model/discount.ex
 lib/api2_cart_open_api/model/gift_card.ex
+lib/api2_cart_open_api/model/http_header.ex
 lib/api2_cart_open_api/model/image.ex
 lib/api2_cart_open_api/model/info.ex
 lib/api2_cart_open_api/model/language.ex
@@ -169,6 +172,7 @@ lib/api2_cart_open_api/model/model_response_cart_gift_card_list.ex
 lib/api2_cart_open_api/model/model_response_cart_giftcard_count.ex
 lib/api2_cart_open_api/model/model_response_cart_meta_data_list.ex
 lib/api2_cart_open_api/model/model_response_cart_methods.ex
+lib/api2_cart_open_api/model/model_response_cart_proxy_call.ex
 lib/api2_cart_open_api/model/model_response_cart_script_list.ex
 lib/api2_cart_open_api/model/model_response_cart_shipping_zones_list.ex
 lib/api2_cart_open_api/model/model_response_category_assign.ex
@@ -409,6 +413,7 @@ lib/api2_cart_open_api/model/response_cart_giftcard_count_result.ex
 lib/api2_cart_open_api/model/response_cart_giftcard_list_result.ex
 lib/api2_cart_open_api/model/response_cart_meta_data_list_result.ex
 lib/api2_cart_open_api/model/response_cart_methods_result.ex
+lib/api2_cart_open_api/model/response_cart_proxy_call_result.ex
 lib/api2_cart_open_api/model/response_cart_script_list_result.ex
 lib/api2_cart_open_api/model/response_cart_shipping_zones_list_result.ex
 lib/api2_cart_open_api/model/response_category_assign_result.ex

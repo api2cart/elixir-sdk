@@ -783,6 +783,37 @@ defmodule API2CartOpenAPI.Api.Cart do
   end
 
   @doc """
+  cart.proxy_call
+  Send a request to the API of the platform through API2Cart, which adds the store address and the credentials of the connection. The response of the platform is returned: its HTTP status, its body as it came and the following headers, with their names in lower case: <code>content-type</code>, <code>content-language</code>, <code>date</code>, <code>link</code>, <code>location</code>, <code>retry-after</code>. A response body larger than 10485760 bytes or not in UTF-8 is not returned. The request may be up to 60000 bytes. The method is available to the accounts whose plan includes the 'Proxy Call' feature; to activate it, please contact our support team. When <code>idempotency_key</code> is sent, the response of the platform is kept for it whatever the status, except for <code>401</code>, <code>429</code>: with these the platform did not process the request, so a request repeated with the same key is sent to the platform again.
+
+  ### Parameters
+
+  - `connection` (API2CartOpenAPI.Connection): Connection to server
+  - `cart_proxy_call` (CartProxyCall): 
+  - `opts` (keyword): Optional parameters
+
+  ### Returns
+
+  - `{:ok, API2CartOpenAPI.Model.ModelResponseCartProxyCall.t}` on success
+  - `{:error, Tesla.Env.t}` on failure
+  """
+  @spec cart_proxy_call(Tesla.Env.client, API2CartOpenAPI.Model.CartProxyCall.t, keyword()) :: {:ok, API2CartOpenAPI.Model.ModelResponseCartProxyCall.t} | {:error, Tesla.Env.t}
+  def cart_proxy_call(connection, cart_proxy_call, _opts \\ []) do
+    request =
+      %{}
+      |> method(:post)
+      |> url("/cart.proxy_call.json")
+      |> add_param(:body, :body, cart_proxy_call)
+      |> Enum.into([])
+
+    connection
+    |> Connection.request(request)
+    |> evaluate_response([
+      {200, API2CartOpenAPI.Model.ModelResponseCartProxyCall}
+    ])
+  end
+
+  @doc """
   cart.script.add
   Add new script to the storefront
 
